@@ -33,7 +33,9 @@ rand = "0.9.0"
 rust-mnist = "0.2.0"
 bytemuck = { version = "1.21.0", features = ["min_const_generics"] }
 serde_json = "1.0.139"
-image = "0.25.5"
+# 0.25.8+ requires rustc 1.85 and 0.25.10 requires 1.88. mnist overrides the
+# toolchain to nightly-2025-05-16; stay on the last 0.25 release with MSRV 1.70.
+image = "=0.25.6"
 tiny_http = "0.12.0"
 anyhow = "1.0.97"
 ureq = "3.0.8"
