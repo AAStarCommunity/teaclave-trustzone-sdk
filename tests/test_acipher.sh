@@ -29,6 +29,7 @@ cp ../examples/acipher-rs/host/target/$TARGET_HOST/release/acipher-rs shared
 # Run script specific commands in QEMU
 run_in_qemu "cp *.ta /lib/optee_armtz/\n"
 run_in_qemu "./acipher-rs 256 teststring\n"
+wait_for_screenlog 120 "Success decrypt the above ciphertext" || true
 run_in_qemu "^C"
 
 # Script specific checks
