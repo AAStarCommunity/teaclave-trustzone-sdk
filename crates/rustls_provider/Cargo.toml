@@ -30,6 +30,11 @@ rustls = { version = "0.23.12", default-features = false, features = ["std"] }
 rustls-rustcrypto = "0.0.2-alpha"
 getrandom = "0.2" 
 
-# Pin these crates for compatibility with our Rustc version nightly-2024-05-15
+# Pin these crates for compatibility with our Rustc version nightly-2024-05-15.
+# zeroize 1.9+ sets rust-version 1.85; 1.8.2 still satisfies the ^1 ranges
+# pulled in by rustls-rustcrypto (chacha20poly1305, elliptic-curve, ...).
 base64ct = "=1.6.0"
 ed25519-dalek = "=2.1.0"
+zeroize = "=1.8.2"
+# zeroize's derive feature pulls zeroize_derive ^1.3, and 1.5.0 is rustc 1.85.
+zeroize_derive = "=1.4.3"

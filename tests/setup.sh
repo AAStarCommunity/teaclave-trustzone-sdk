@@ -44,6 +44,25 @@ run_in_qemu() {
     sleep 5
 }
 
+# Poll screenlog.0 until every given grep pattern matches, or give up after
+# $1 seconds. Crypto-heavy examples (RSA key generation in 32-bit TAs on an
+# emulated amd64 host) can exceed the fixed sleep of run_in_qemu, which made
+# the 32-bit job flaky. screen flushes its log periodically, so poll.
+wait_for_screenlog() {
+    local timeout=$1
+    shift
+    local deadline=$((SECONDS + timeout))
+    while true; do
+        local all=1
+        for pattern in "$@"; do
+            grep -q "$pattern" screenlog.0 2>/dev/null || { all=0; break; }
+        done
+        [ "$all" = 1 ] && return 0
+        [ "$SECONDS" -ge "$deadline" ] && return 1
+        sleep 2
+    done
+}
+
 run_in_qemu_with_timeout_secs() {
     (screen -S qemu_screen -p 0 -X stuff "$1\n") || (echo "run_in_qemu '$1' failed" && cat /tmp/serial.log)
     sleep $2
