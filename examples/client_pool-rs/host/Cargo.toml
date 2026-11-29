@@ -28,11 +28,18 @@ edition = "2018"
 proto = { path = "../proto" }
 optee-teec = { path = "../../../optee-teec" }
 r2d2 = "0.8.10"
-clap = { version = "4.5.32", features = ["derive"] }
+# clap 4.6+ and tokio 1.54.1+ set rust-version 1.85. CI rustc is 1.80.
+clap = { version = "=4.5.61", features = ["derive"] }
+# clap_builder 4.5.58+ depends on clap_lex ^1.0; clap_lex 1.1+ is rustc 1.85.
+clap_lex = "=1.0.1"
 anyhow = "1.0.97"
 hex = "0.4.3"
 mobc = "0.8.5"
-tokio = { version = "1.44.1", features = ["rt-multi-thread", "sync"] }
+# 1.53.3 is the last tokio 1.x before 1.54.1 (rustc 1.85). mobc allows tokio ^1.
+tokio = { version = "=1.53.3", features = ["rt-multi-thread", "sync"] }
+# r2d2 pulls scheduled-thread-pool ^0.2, and 0.2.8 depends on parking_lot ^0.13
+# (rustc 1.95) and lock_api 0.5. 0.2.7 stays on parking_lot 0.12.
+scheduled-thread-pool = "=0.2.7"
 strum = { version = "0.27.1", features = ["derive"] }
 
 [profile.release]

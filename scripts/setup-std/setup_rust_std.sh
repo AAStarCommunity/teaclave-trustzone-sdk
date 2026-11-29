@@ -32,7 +32,8 @@ mkdir -p $RUST_STD_DIR
 cd $RUST_STD_DIR
 
 # install Xargo if not exist
-which xargo || cargo install xargo
+# See setup_std_dependencies.sh: --locked keeps xargo 0.3.26 on its published lockfile.
+which xargo || cargo install xargo --version 0.3.26 --locked
 
 # initialize submodules: rust / libc with pinned versions for reproducible builds
 RUST_BRANCH=optee-xargo

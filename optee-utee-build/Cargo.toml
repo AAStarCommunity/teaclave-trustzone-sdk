@@ -25,7 +25,6 @@ edition = "2018"
 description = "Build tool for TA"
 
 [dependencies]
-uuid = "1.11.0"
 quote = "1.0.37"
 proc-macro2 = "1.0.92"
 syn = "2.0.90"
@@ -35,5 +34,7 @@ prettyplease = "0.2.25"
 # patched STD version is 1.80, causing compatibility issues. To resolve this,
 # we have to set the crates to an exact compatible version.
 # Remove them after we upgrade our patched STD rustc.
+# uuid 1.21.0+ sets rust-version 1.85 and uses const eq_ignore_ascii_case.
 litemap = "=0.7.4"
+uuid = "=1.20.0"
 zerofrom = "=0.1.5"

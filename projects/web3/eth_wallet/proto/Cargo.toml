@@ -25,6 +25,7 @@ description = "Data structures and functions shared by host and TA."
 edition = "2018"
 
 [dependencies]
-uuid = { version = "1.8", features = ["serde"] }
+# uuid 1.21.0+ supports rustc 1.85 and above. Pin to 1.20.0 for the 1.80 toolchain.
+uuid = { version = "=1.20.0", features = ["serde"] }
 serde = { version = "1.0", features = ["derive"] }
 num_enum = { version = "0.7.3", default-features = false }

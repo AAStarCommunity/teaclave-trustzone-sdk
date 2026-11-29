@@ -25,7 +25,10 @@ cd "$(dirname "$0")"
 
 ##########################################
 # install Xargo if not exist
-which xargo || cargo install xargo
+# Unlocked install resolves xargo 0.3.26's dependencies to current crates.io.
+# Those floats now include edition2024 manifests, which cargo 1.80 cannot parse.
+# 0.3.26 ships a Cargo.lock of pre-edition2024 crates; --locked uses it.
+which xargo || cargo install xargo --version 0.3.26 --locked
 
 ##########################################
 # initialize submodules: rust / libc
